@@ -4,7 +4,7 @@ export default  function GenericTable({  columns ,  data, clickEvent} ) {
     return(
         <>
 
-        <div className="portfolio">
+        <div className="centeredTable">
         <div className={["scrollable"].join(' ') }>
         <table className = "scrollTable">
             <thead>
@@ -35,7 +35,7 @@ export default  function GenericTable({  columns ,  data, clickEvent} ) {
                        
                          
                        
-                       <tr key={i} onClick={()=>clickEvent("hello") } >
+                       <tr key={i} onClick={()=>clickEvent(entry) } >
 
                         {
                         columns.map(

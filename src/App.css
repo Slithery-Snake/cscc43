@@ -176,3 +176,17 @@ background-color: rgb(119, 121, 125);
    transform: translate(40px, 0px);
     
 }
+.seeStockButton {
+
+    display:flex;
+   
+   justify-content:center;
+}
+.stockInfoAddEntry {
+    display:flex;
+    justify-content: center;
+   
+}
+.stockInfoAddEntry input {
+   max-width: 100px;
+}

@@ -61,6 +61,17 @@ return(
         <h1 className="TheTitle">
         Your Portfolio!!!
         </h1>
+         <form className ="TheTitle" className="stockInfoAddEntry"   >
+            <input type = "text" placeholder="portfolio name" >
+            </input>
+    
+            
+            
+            <input type ="submit" name="create" value="create">
+            </input>
+           
+            
+            </form>  
         <h2 className="TheTitle">
             Your cash {getCash()}
 

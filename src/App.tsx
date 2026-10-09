@@ -81,6 +81,7 @@ export default function App() {
         <ul>
           <li><button className="navButton" onClick={() => setContent("P")}> Portfolio</button></li>
           <li><button className="navButton" onClick={() => setContent("O")}> Stocks</button></li>
+          <li><button className="navButton" > FriendsAndStockLists</button></li>
         </ul>
 
       </nav>
