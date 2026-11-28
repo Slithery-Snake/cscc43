@@ -38,8 +38,7 @@ export default function Portfolio() {
    }
   
     </section>
-    <h1> asdfasdf</h1>
-    <GenericTable columns={genericColTest} data={genericDataTest} clickEvent={(t)=> console.log(t)} />            
+  
     
 
     </>
@@ -61,7 +60,7 @@ return(
         <h1 className="TheTitle">
         Your Portfolio!!!
         </h1>
-         <form className ="TheTitle" className="stockInfoAddEntry"   >
+         <form className="stockInfoAddEntry"   >
             <input type = "text" placeholder="portfolio name" >
             </input>
     
@@ -186,7 +185,7 @@ function ShowStocksInFolio({  props ,  setState} ) {
                        console.log(props.user);
                        console.log(props.id);
                       
-                        return entry["user"] === props.user && entry["id"] == String(props.id) &&
+                        return entry["user"] === props.user && String(entry["id"]) == String(props.id) &&
                        
                          ( 
                        

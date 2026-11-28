@@ -1,0 +1,12 @@
+
+import { useState, useEffect } from 'react'
+import GenericTable from './Utils.tsx'
+
+export default function StockSelector({ setState, user, render }) 
+
+{
+
+
+
+
+}

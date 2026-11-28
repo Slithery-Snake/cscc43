@@ -1,7 +1,9 @@
 
 import './App.css'
-import Portfolio from './Portfolio.tsx'
-import Stocks from './Stocks.tsx'
+import Portfolio from './Portfolio.js'
+import Stocks from './Stocks.jsx'
+import LogIn from './LogIn.tsx'
+import FriendsAndStockLists  from './FriendsAndStockLists.tsx'
 import { useState } from 'react'
 /*
 cd C:\Users\PensivePenguins\Documents\GitHub\PyTorch-Gupper-Identification\torchy\gupper\page\cnn-gooper
@@ -54,40 +56,31 @@ const otherEntryTest: OtherProps = {
 
 
 
-
-function Other() {
-
-
-
-
-  return (
-    <>
-    <h2 className="TheTitle">
-        These are some of my favorite photos of my plushies.
-       <br></br> You may donwload these to test out the penguin identifier. <br></br> Note photos marked with "in" were used to train the neural network (the identifier).
-       <br></br> Photos that are "not in" will give you a more honest result. <br></br>Note training data is still being expanded on, and the identifer can be very flawed :(
-        
-        </h2>
-    </>
-  );
-}
+let username = ""
 
 export default function App() {
-  var [content, setContent] = useState("P");
+  var [content, setContent] = useState("L");
+  var [user, setUser] = useState("");
+  const [reRender, render] = useState(0);
+  
   return (
     <>
-
+{ content != "L" &&
       <nav className='nav'>
         <ul>
           <li><button className="navButton" onClick={() => setContent("P")}> Portfolio</button></li>
           <li><button className="navButton" onClick={() => setContent("O")}> Stocks</button></li>
-          <li><button className="navButton" > FriendsAndStockLists</button></li>
+          <li><button className="navButton" onClick={() => setContent("SL")}> FriendsAndStockLists</button></li>
+
         </ul>
 
       </nav>
+}
       <main>
+        {content == "L" && <LogIn setState = {setContent} setUser={setUser}/> } 
         {content == "P" && <Portfolio></Portfolio>}
         {content == "O" && <Stocks></Stocks>}
+        {content == "SL" && <FriendsAndStockLists  setState = {setContent} user= {user} render = {render}/> }
 
       </main>
     </>

@@ -190,3 +190,32 @@ background-color: rgb(119, 121, 125);
 .stockInfoAddEntry input {
    max-width: 100px;
 }
+
+.slminitables {
+
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+
+}
+.tablewrapper {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.login{
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: 25vh;
+
+}
