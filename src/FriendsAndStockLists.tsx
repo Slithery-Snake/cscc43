@@ -11,7 +11,6 @@ export default function FriendsAndStockLists({ setState, user, render }) {
     var slCol = ["ID", "Owner"];
 
     var friendCol = ["Friend Name"];
-    var reviewsCol = ["Author Name"];
 
 
 
@@ -182,19 +181,20 @@ export default function FriendsAndStockLists({ setState, user, render }) {
          const button = e.submitter.name;
         var endpoint = "/createStocklist/";
         if (button == "private") 
-        {
+        {   console.log("create private")
             endpoint = "/createStockListPriv/";
         }
-        var ret = await fetch("http://127.0.0.1:8000/createStockList/" +endpoint + + user, {
+        var ret = await fetch("http://127.0.0.1:8000" +endpoint + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
+            
         });
 
         const suc = await ret.json();
 
-     
+        getSl()
 
     }
 
@@ -267,7 +267,7 @@ export default function FriendsAndStockLists({ setState, user, render }) {
         <div>
 
         {
-            renderSl == "T" && <StockListdDetail setState={ setState} id ={id} owner = {owner} user={user} />
+            renderSl == "T" && <StockListdDetail setState={ setRenderSl} id ={id} owner = {owner} user={user} getSl={getSl} />
 
         }
 

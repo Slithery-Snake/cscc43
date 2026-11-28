@@ -1,18 +1,34 @@
 import { useState, useEffect } from 'react'
 import GenericTable from './Utils.tsx'
+import StockSelector from './StockSelector.tsx';
 
-
-export default function StockListdDetail({ setState, id, owner, user }) {
-
-
-
+export default function StockListdDetail({ setState, id, owner, user,getSl }) {
 
 
 
 
-    function statHandle(e) {
 
 
+
+    async function deleteSlHandle(e) {
+        e.preventDefault();
+        var send = {
+            id: id,
+            username: user
+        }
+        var ret = await fetch("http://127.0.0.1:8000/deleteStockList/" + user, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(send)
+        });
+        var del = await ret.json()
+        if (Boolean(del)) {
+            console.log("deleted but why is this happening")
+           setState("F")
+           getSl()
+        }
     }
     //stock stored in
     var stockCol = ["Symbol", "Shares"]
@@ -106,12 +122,12 @@ export default function StockListdDetail({ setState, id, owner, user }) {
 
                 {owner == user &&
                     <div>
-                        <form onSubmit={statHandle}>
-                            <label htmlFor="username">  </label>
+                        <form onSubmit={deleteSlHandle}>
+                            <label htmlFor="delete">  </label>
                             <input type="submit" name="delete" value="delete this stocklist" />
                         </form>
+                        <StockSelector setState={setState} isfolio={false} id={id} owner={user} refreshStored={getStocks}  getCost={null} />
 
-                    
                     </div>
                 }
 

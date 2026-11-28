@@ -78,7 +78,7 @@ export default function App() {
 }
       <main>
         {content == "L" && <LogIn setState = {setContent} setUser={setUser}/> } 
-        {content == "P" && <Portfolio></Portfolio>}
+        {content == "P" && <Portfolio user={user}/>}
         {content == "O" && <Stocks></Stocks>}
         {content == "SL" && <FriendsAndStockLists  setState = {setContent} user= {user} render = {render}/> }
 
