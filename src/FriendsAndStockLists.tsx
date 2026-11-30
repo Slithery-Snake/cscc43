@@ -3,7 +3,7 @@ import GenericTable from './Utils.tsx'
 import StockListdDetail  from './StockListDetail.tsx';
 
 
-export default function FriendsAndStockLists({ setState, user, render }) {
+export default function FriendsAndStockLists({ setState, user, render,statVar }) {
     // generic tables for requests, friends, my stocklists, reviews of stocklists,
     var emptyRow = [];
     var friendCol = ["Friend Name"];
@@ -267,7 +267,7 @@ export default function FriendsAndStockLists({ setState, user, render }) {
         <div>
 
         {
-            renderSl == "T" && <StockListdDetail setState={ setRenderSl} id ={id} owner = {owner} user={user} getSl={getSl} />
+            renderSl == "T" && <StockListdDetail setState={ setRenderSl} id ={id} owner = {owner} user={user} getSl={getSl}  statVar={statVar}/>
 
         }
 

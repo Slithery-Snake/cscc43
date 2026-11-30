@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import GenericTable from './Utils.tsx'
 import StockSelector from './StockSelector.tsx';
 
-export default function StockListdDetail({ setState, id, owner, user,getSl }) {
+export default function StockListdDetail({ setState, id, owner, user, getSl, statVar }) {
 
 
 
@@ -26,9 +26,10 @@ export default function StockListdDetail({ setState, id, owner, user,getSl }) {
         var del = await ret.json()
         if (Boolean(del)) {
             console.log("deleted but why is this happening")
-           setState("F")
-           getSl()
+            setState("F")
+            getSl()
         }
+        statVar(false, -1, "", "")
     }
     //stock stored in
     var stockCol = ["Symbol", "Shares"]
@@ -63,11 +64,35 @@ export default function StockListdDetail({ setState, id, owner, user,getSl }) {
     }
 
 
-    function handleStockClick(t) {
+    function handleStockClick(e) {
+
+        statVar(true, id, user, e[0])
 
     }
+    async function deleteReview(t) {
+        var author = t[0]
+        if (author == user || owner == user) {
+            const isConfirmed = window.confirm('Delete this review?????');
+            if (isConfirmed) {
+                var send = {
+                    owner:owner,
+                    sid: id,
+                    author:author,
+                    text:""
+                }
+                var ret = await fetch("http://127.0.0.1:8000/deleteAReview/" + user, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(send)
+                });
 
-    function deleteReview(t) {
+                getReviews()
+            }
+
+
+        }
 
     }
 
@@ -95,6 +120,7 @@ export default function StockListdDetail({ setState, id, owner, user,getSl }) {
         } else {
             alert("you already reviewed!")
         }
+        getReviews()
     }
 
 
@@ -126,7 +152,7 @@ export default function StockListdDetail({ setState, id, owner, user,getSl }) {
                             <label htmlFor="delete">  </label>
                             <input type="submit" name="delete" value="delete this stocklist" />
                         </form>
-                        <StockSelector setState={setState} isfolio={false} id={id} owner={user} refreshStored={getStocks}  getCost={null} />
+                        <StockSelector setState={setState} isfolio={false} id={id} owner={user} refreshStored={getStocks} getCost={null} />
 
                     </div>
                 }

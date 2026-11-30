@@ -1,10 +1,11 @@
 
 import './App.css'
 import Portfolio from './Portfolio.js'
-import Stocks from './Stocks.jsx'
+import Stocks from './Stocks.tsx'
 import LogIn from './LogIn.tsx'
 import FriendsAndStockLists  from './FriendsAndStockLists.tsx'
 import { useState } from 'react'
+import Stats from './Stats.tsx'
 /*
 cd C:\Users\PensivePenguins\Documents\GitHub\PyTorch-Gupper-Identification\torchy\gupper\page\cnn-gooper
 
@@ -61,27 +62,40 @@ let username = ""
 export default function App() {
   var [content, setContent] = useState("L");
   var [user, setUser] = useState("");
-  const [reRender, render] = useState(0);
-  
+  var [reRender, render] = useState(0);
+
+  var [isfolio, setfolio] = useState(false);
+  var [id, setID] = useState(-1);
+  var [owner, setOwner] = useState("");
+  var [symbol, setSymbol] = useState("");
+  function setStatVar(f,i,o,s) {
+    setfolio(f)
+    setID(i)
+    setOwner(o)
+    setSymbol(s)
+    //setContent("ST")
+    console.log("stats set ", f,i,o,s)
+  } 
   return (
     <>
 { content != "L" &&
       <nav className='nav'>
         <ul>
           <li><button className="navButton" onClick={() => setContent("P")}> Portfolio</button></li>
-          <li><button className="navButton" onClick={() => setContent("O")}> Stocks</button></li>
+         {<li><button className="navButton" onClick={() => setContent("O")}> Stocks</button></li> 
+         }
           <li><button className="navButton" onClick={() => setContent("SL")}> FriendsAndStockLists</button></li>
-
+          <li><button className="navButton" onClick={() => setContent("ST")}> Stats</button></li>
         </ul>
 
       </nav>
 }
       <main>
         {content == "L" && <LogIn setState = {setContent} setUser={setUser}/> } 
-        {content == "P" && <Portfolio user={user}/>}
+        {content == "P" && <Portfolio user={user} statVar={setStatVar}/>}
         {content == "O" && <Stocks></Stocks>}
-        {content == "SL" && <FriendsAndStockLists  setState = {setContent} user= {user} render = {render}/> }
-
+        {content == "SL" && <FriendsAndStockLists  setState = {setContent} user= {user} render = {render} statVar={setStatVar}/> }
+        {content == "ST" && <Stats  isPort = {isfolio} id={id} owner={owner} symbol={symbol}/> }
       </main>
     </>
   );

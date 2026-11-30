@@ -14,7 +14,7 @@ type StockFolioData = {
     user: string;
 
 }
-export default function Portfolio({ user }) {
+export default function Portfolio({ user ,statVar}) {
     const portCol = ["ID"]
     var portRow = []
     var [portfolios, setPortfolios] = useState([]);
@@ -68,6 +68,7 @@ export default function Portfolio({ user }) {
         )
 
         setHistory(historyRow)
+        
     }
     var [renderP, setRender] = useState("F");
     var [id, setID] = useState(-1);
@@ -105,15 +106,20 @@ export default function Portfolio({ user }) {
             getFolio()
             setRender("F")
         }
+        statVar(false, -1,"","")
     }
     function getCost() {
 
-        const form = document.getElementById('costform');
+        const form = document.getElementById('costform') as HTMLFormElement
         const formData = new FormData(form)
         const num = formData.get("cost per stock")
         return num;
     }
-    function handleStockClick(e) { }
+    function handleStockClick(e) {
+        
+        statVar(true, id,user, e[0])
+
+    }
     useEffect(() => {
         getFolio()
 
@@ -221,7 +227,7 @@ export default function Portfolio({ user }) {
                     </h2>}
 
                 {renderP == "T" && <form className="TheTitle" onSubmit={money}>
-                    <input type="number" name="cashto" min="0" >
+                    <input type="number" name="cashto" min="0" step="any" >
 
                     </input>
                     <input type="submit" name="deposit" value="deposit">
