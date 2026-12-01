@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import GenericTable from './Utils.tsx'
 
-export default function StockSelector({ setState, isfolio, id, owner, refreshStored, getCost,statVar }) {
+export default function StockSelector({ setState, isfolio, id, owner, refreshStored, getCost }) {
 
     var [selected, setSelected] = useState("")
 

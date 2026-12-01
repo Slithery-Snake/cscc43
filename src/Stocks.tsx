@@ -89,12 +89,12 @@ export default function Stocks() {
         e.preventDefault();
         const formData = new FormData(e.target);
         var startDate = formData.get("start")
-        var endDate  =formData.get("end")
-        
+        var endDate = formData.get("end")
+
         var send = {
-            symbol:selected,
-            startDate:startDate,
-            endDate:endDate
+            symbol: selected,
+            startDate: startDate,
+            endDate: endDate
         }
         console.log(send)
         var ret = await fetch("http://127.0.0.1:8000/variationAndBeta", {
@@ -109,6 +109,28 @@ export default function Stocks() {
         setBeta(suc.beta)
         setVariance(suc.variance)
     }
+    const [img, setIMG] = useState(null);
+    async function sendPrediction(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        var range = formData.get("days")
+        var send = {
+            symbol: selected,
+            range: range
+        }
+        console.log(send)
+        var ret = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(send)
+        });
+        const suc = await ret.blob()
+        const link = URL.createObjectURL(suc)
+        setIMG(link)
+    }
+
     return (
         <>
             <header>
@@ -174,6 +196,24 @@ export default function Stocks() {
 
 
                 }
+                {renderHist != "F" &&
+                    <div>
+                        <h3>Graph the stock, choose how many days to predict </h3>
+
+                        <form onSubmit={sendPrediction} className='genericform'>
+
+                            <input type="number" id="days" name="days" min="0" required></input>
+
+                            <input type="submit" name="predict" value="predict" />
+                        </form>
+
+                        {img && (
+                            <img className="genericform" src={img} alt="Stock graph failed to render" />
+                        )}
+
+
+
+                    </div>}
 
 
             </section>

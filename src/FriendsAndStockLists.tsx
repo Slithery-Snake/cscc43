@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react'
 import GenericTable from './Utils.tsx'
-import StockListdDetail  from './StockListDetail.tsx';
+import StockListdDetail from './StockListDetail.tsx';
 
 
-export default function FriendsAndStockLists({ setState, user, render,statVar }) {
+export default function FriendsAndStockLists({ setState, user, render, statVar }) {
     // generic tables for requests, friends, my stocklists, reviews of stocklists,
     var emptyRow = [];
     var friendCol = ["Friend Name"];
     var requestCol = ["Sender Name"];
     var slCol = ["ID", "Owner"];
-
+    var slColMine = ["ID", "Owner", "is public"];
     var friendCol = ["Friend Name"];
 
 
@@ -23,12 +23,12 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
         const response = await fetch("http://localhost:8000/getFriends/" + user);
         const data = await response.json();
 
-        
+
         data.map(
             (pair) => {
                 if (pair.sender === user) {
                     friendsRow.push([pair.recipient])
-                } 
+                }
                 else {
                     friendsRow.push([pair.sender])
                 }
@@ -58,6 +58,7 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
             getFriends()
         }
     }
+
     //get requests
     var requestsRow = []
     var [requests, setRequests] = useState([]);
@@ -103,7 +104,7 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
 
     //sl
     var slRow = []
-    
+
     const [sl, setSl] = useState([]);
     const [slPub, setPubSl] = useState([]);
     const [slShared, setSharedSL] = useState([]);
@@ -118,8 +119,8 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
         setSharedSL(slRow)
 
         slRow = []
-         response = await fetch("http://localhost:8000/getPublicStockLists/" + user);
-         data = await response.json();
+        response = await fetch("http://localhost:8000/getPublicStockLists/" + user);
+        data = await response.json();
         data.map(
             (d) => {
                 slRow.push([d.id, d.username])
@@ -128,20 +129,21 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
         setPubSl(slRow)
 
         slRow = []
-         response = await fetch("http://localhost:8000/getMyStockList/" + user);
-         data = await response.json();
+        response = await fetch("http://localhost:8000/getMyStockList/" + user);
+        data = await response.json();
         data.map(
             (d) => {
-                slRow.push([d.id, d.username])
+                slRow.push([d.id, d.username,String(d.ispub)])
             }
         )
+        //this one
         setSl(slRow)
     }
 
     useEffect(() => {
         console.log("use")
         getFriends()
-        
+
         getRequests()
         getSl()
     }, []);
@@ -171,25 +173,25 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
             setFriendStr("request has been sent")
         }
         else {
-            setFriendStr("request has been sent already/invalid user!1!!1!!!")
+            setFriendStr("invalid user/5 minute cooldown!")
         }
 
     }
     async function createSl(e) {
         e.preventDefault();
 
-         const button = e.submitter.name;
+        const button = e.submitter.name;
         var endpoint = "/createStocklist/";
-        if (button == "private") 
-        {   console.log("create private")
+        if (button == "private") {
+            console.log("create private")
             endpoint = "/createStockListPriv/";
         }
-        var ret = await fetch("http://127.0.0.1:8000" +endpoint + user, {
+        var ret = await fetch("http://127.0.0.1:8000" + endpoint + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            
+
         });
 
         const suc = await ret.json();
@@ -198,82 +200,120 @@ export default function FriendsAndStockLists({ setState, user, render,statVar })
 
     }
 
-    function switchSL (e)
- {
-    setOwner(e[1])
-    setId(e[0])
-    if(renderSl == "T") {
-        setRenderSl("F")
-    } else {
-    setRenderSl("T")
+    function switchSL(e) {
+        setOwner(e[1])
+        setId(e[0])
+        if (renderSl == "T") {
+            setRenderSl("F")
+        } else {
+            setRenderSl("T")
+        }
+        
     }
+    function switchSLMine(e) {
+        switchSL(e)
+        if(e[2] == "true")
+        {setPub(true)} else{
+            setPub(false)
+        }
+    }
+    var [pubby, setPub] = useState(false)
+    var [renderSl, setRenderSl] = useState("")
+    var [owner, setOwner] = useState(user)
+    var [id, setId] = useState(-1)
+    var [pubby, setPub] = useState(false)
+    async function shareTo(t) {
+        const isConfirmed = window.confirm('Share stocklist to friend?');
+        if (isConfirmed) {
+            var send = {
+                id:id,
+                username:user,
+                recipient:t[0]
 
- }
-    var [renderSl, setRenderSl]  = useState("")
-    var [owner, setOwner]  = useState(user)
-    var [id, setId]  = useState(-1)
+            }
+
+            console.log(send)
+            console.log("user name", t[0])
+            var ret = await fetch("http://127.0.0.1:8000/shareStockList/" + user, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(send)
+            });
+
+            const suc = await ret.json();
+        
+        }
+    }
     return (
         <>
-        <div className='slminitables'>
-            <div className='tablewrapper'>
-                <h3> Your friends :) </h3>
-                <GenericTable columns={friendCol} data={friends} clickEvent={(t) => { deleteFriend(t) }} />
-                <h3> send friends here </h3>
-                <div className="login">
-                    <form onSubmit={friendRequest}>
-                        <label htmlFor="username"> Username </label>
-                        <input type="text" id="username" name="username" required></input>
+            <div className='slminitables'>
+                <div className='tablewrapper'>
+                    <h3> Your friends :) </h3>
+                    <GenericTable columns={friendCol} data={friends} clickEvent={(t) => { deleteFriend(t) }} />
+                    <h3> send friends here </h3>
+                    <div className="login">
+                        <form onSubmit={friendRequest}>
+                            <label htmlFor="username"> Username </label>
+                            <input type="text" id="username" name="username" required></input>
 
 
 
-                        <input type="submit" name="submit" value="submit" />
+                            <input type="submit" name="submit" value="submit" />
 
-                    </form>
+                        </form>
+
+                    </div>
+                    <h3> {sendFriendStr}  </h3>
+
 
                 </div>
-                <h3> {sendFriendStr}  </h3>
+                <div className='tablewrapper'>
+                    <h3> Your friend requests :) </h3>
+                    <GenericTable columns={requestCol} data={requests} clickEvent={(t) => { handleRequest(t) }} />
+                </div>
+                <div className='tablewrapper'>
+                    <h3> Your Stock Lists :) </h3>
+                    <GenericTable columns={slColMine} data={sl} clickEvent={(t) => { switchSLMine(t) }} />
+                    <h3> create public/private stocklists </h3>
+                    <div className="login">
+                        <form onSubmit={createSl}>
 
 
-            </div>
-            <div className='tablewrapper'>
-                <h3> Your friend requests :) </h3>
-                <GenericTable columns={requestCol} data={requests} clickEvent={(t) => { handleRequest(t) }} />
-            </div>
-            <div className='tablewrapper'>
-                <h3> Your Stock Lists :) </h3>
-                <GenericTable columns={slCol} data={sl} clickEvent={(t) => { switchSL(t) }} />
-                <h3> create public/private stocklists </h3>
-                <div className="login">
-                    <form onSubmit={createSl}>
-                      
+                            <input type="submit" name="public" value="public" />
+                            <input type="submit" name="private" value="private" />
+                        </form>
 
-                        <input type="submit" name="public" value="public" />
-                        <input type="submit" name="private" value="private" />
-                    </form>
+                    </div>
 
+                </div>
+                <div className='tablewrapper'>
+                    <h3> Friends' Stock Lists :) </h3>
+                    <GenericTable columns={slCol} data={slShared} clickEvent={(t) => { switchSL(t) }} />
+                </div>
+                <div className='tablewrapper'>
+                    <h3> Public Stock Lists :) </h3>
+                    <GenericTable columns={slCol} data={slPub} clickEvent={(t) => { switchSL(t) }} />
                 </div>
 
             </div>
-            <div className='tablewrapper'>
-                <h3> Friends' Stock Lists :) </h3>
-                <GenericTable columns={slCol} data={slShared} clickEvent={(t) => { switchSL(t)}} />
+            <div>
+
+                {
+                    renderSl == "T" && <StockListdDetail setState={setRenderSl} id={id} owner={owner} user={user} getSl={getSl} statVar={statVar} />
+
+                }
+                {   (renderSl =="T" && owner == user && pubby==false) &&
+                    <div>
+                    <h3> select to share :) </h3>
+                    <GenericTable columns={friendCol} data={friends} clickEvent={(t) => { shareTo(t) }} />
+                    </div>
+                }
+
+
             </div>
-            <div className='tablewrapper'>
-                <h3> Public Stock Lists :) </h3>
-                <GenericTable columns={slCol} data={slPub} clickEvent={(t) => {switchSL(t) }} />
-            </div>
 
-        </div>
-        <div>
-
-        {
-            renderSl == "T" && <StockListdDetail setState={ setRenderSl} id ={id} owner = {owner} user={user} getSl={getSl}  statVar={statVar}/>
-
-        }
-
-
-        </div>
-       
         </>
     );
 

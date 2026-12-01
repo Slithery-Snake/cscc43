@@ -86,6 +86,22 @@ export default function Portfolio({ user ,statVar}) {
             setRender("T")
         }
     }
+    async function createPort(e) {
+
+        e.preventDefault();
+        var send = {
+            id: id,
+            username: user
+        }
+        var ret = await fetch("http://127.0.0.1:8000/createPortfolio/" + user, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(send)
+        });
+        getFolio()
+    }
     async function deletePort(e) {
 
         e.preventDefault();
@@ -137,6 +153,10 @@ export default function Portfolio({ user ,statVar}) {
                     <div className='tablewrapper'>
                         <h3> Your Portfolios :) </h3>
                         <GenericTable columns={portCol} data={portfolios} clickEvent={(t) => { selectFolio(t) }} />
+                            <form onSubmit={createPort}>
+                                <label htmlFor="create">  </label>
+                                <input type="submit" name="create" value="create a portfolio" />
+                            </form>
                     </div>
                     {renderP == "T" &&
 
