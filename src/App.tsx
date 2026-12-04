@@ -54,8 +54,21 @@ const otherEntryTest: OtherProps = {
 
 }*/
 // array of entries
+/*
 
+ssh -i "C:\Users\PensivePenguins\Downloads\guppsite.key" ssh-key-2026-10-04@34.28.157.8
+ssh -i "C:\Users\PensivePenguins\Downloads\guppsite.key" -L 5433:localhost:5432 ssh-key-2026-10-04@34.28.157.8
 
+sudo nano /etc/nginx/sites-available/default
+sudo nginx -T
+sudo systemctl reload nginx
+*/
+
+ /*
+ scp -i ""C:\Users\PensivePenguins\Downloads\guppsite.key"" -r "C:\Users\PensivePenguins\Documents\GitHub\cscc43\dist" ssh-key-2026-10-04@34.28.157.8:/home/ssh-key-2026-10-04/guppsite/front
+scp -i "C:\Users\PensivePenguins\Downloads\guppsite.key" -r "C:\Users\PensivePenguins\Documents\GitHub\cscc43MYSQL" ssh-key-2026-10-04@34.28.157.8:/home/ssh-key-2026-10-04/guppsite/back
+sudo chmod -R 755 dist
+*/
 
 let username = ""
 

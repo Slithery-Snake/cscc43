@@ -17,7 +17,7 @@ export default function Stocks() {
     async function getStock() {
         setSelected("")
         stockRow = []
-        const response = await fetch("http://localhost:8000/individualStock");
+        const response = await fetch("/api/individualStock");
         const data = await response.json();
         data.map(
             (pair) => {
@@ -38,7 +38,7 @@ export default function Stocks() {
     async function getHist(s) {
         setHistory([])
         historyRow = []
-        const response = await fetch("http://localhost:8000/getStockHistory/" + s);
+        const response = await fetch("/api/getStockHistory/" + s);
         const data = await response.json();
         data.map(
             (pair) => {
@@ -73,7 +73,7 @@ export default function Stocks() {
             volume: volume
         }
         console.log(send)
-        var ret = await fetch("http://127.0.0.1:8000/addNewStockHistory", {
+        var ret = await fetch("/api/addNewStockHistory", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -97,7 +97,7 @@ export default function Stocks() {
             endDate: endDate
         }
         console.log(send)
-        var ret = await fetch("http://127.0.0.1:8000/variationAndBeta", {
+        var ret = await fetch("/api/variationAndBeta", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -119,7 +119,7 @@ export default function Stocks() {
             range: range
         }
         console.log(send)
-        var ret = await fetch("http://127.0.0.1:8000/predict", {
+        var ret = await fetch("/api/predict", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

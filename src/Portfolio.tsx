@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from 'react'
-import * as mock from "./mockdata/MockFolioStockList.tsx"
 import StockSelector from './StockSelector.tsx';
 import GenericTable from './Utils.tsx'
 var whatStockFolio: StockFolioData = { id: 0, user: "hello" };
@@ -21,13 +20,13 @@ export default function Portfolio({ user ,statVar}) {
 
 
     async function updateCash(id) {
-        var response = await fetch("http://localhost:8000/getMyFolioCash/" + user + "/" + String(id));
+        var response = await fetch("/api/getMyFolioCash/" + user + "/" + String(id));
         var data = await response.json();
         setCash(Number(data))
     }
     async function getFolio() {
         portRow = []
-        var response = await fetch("http://localhost:8000/getMyFolio/" + user);
+        var response = await fetch("/api/getMyFolio/" + user);
         var data = await response.json();
         data.map(
             (d) => {
@@ -46,7 +45,7 @@ export default function Portfolio({ user ,statVar}) {
     var [history, setHistory] = useState([]);
     async function getStocks(d) {
         stockRow = []
-        var response = await fetch("http://localhost:8000/getStoredInFolio/" + user + "/" + String(Number(d)));
+        var response = await fetch("/api/getStoredInFolio/" + user + "/" + String(Number(d)));
         var data = await response.json();
         data.map(
             (pair) => {
@@ -56,7 +55,7 @@ export default function Portfolio({ user ,statVar}) {
         setStocks(stockRow)
         console.log("got stocks for folio")
         console.log(stockRow)
-        response = await fetch("http://localhost:8000/getTransactionHistory/" + user + "/" + String(Number(d)));
+        response = await fetch("/api/getTransactionHistory/" + user + "/" + String(Number(d)));
         var data2 = await response.json();
         data2.map(
             (pair) => {
@@ -93,7 +92,7 @@ export default function Portfolio({ user ,statVar}) {
             id: id,
             username: user
         }
-        var ret = await fetch("http://127.0.0.1:8000/createPortfolio/" + user, {
+        var ret = await fetch("/api/createPortfolio/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -109,7 +108,7 @@ export default function Portfolio({ user ,statVar}) {
             id: id,
             username: user
         }
-        var ret = await fetch("http://127.0.0.1:8000/deletePortfolio/" + user, {
+        var ret = await fetch("/api/deletePortfolio/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -215,7 +214,7 @@ export default function Portfolio({ user ,statVar}) {
             isAdd: isAdd
 
         }
-        var ret = await fetch("http://127.0.0.1:8000/changeCashFolio/" + user, {
+        var ret = await fetch("/api/changeCashFolio/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

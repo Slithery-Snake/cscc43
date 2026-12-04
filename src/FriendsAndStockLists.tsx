@@ -20,7 +20,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
 
     async function getFriends() {
         friendsRow = []
-        const response = await fetch("http://localhost:8000/getFriends/" + user);
+        const response = await fetch("/api/getFriends/" + user);
         const data = await response.json();
 
 
@@ -46,7 +46,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
 
             }
             console.log("user name", t[0])
-            var ret = await fetch("http://127.0.0.1:8000/removeFriend/" + user, {
+            var ret = await fetch("/api/removeFriend/" + user, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -64,7 +64,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
     var [requests, setRequests] = useState([]);
     async function getRequests() {
         requestsRow = []
-        const response = await fetch("http://localhost:8000/getIncomingRequests/" + user);
+        const response = await fetch("/api/getIncomingRequests/" + user);
         const data = await response.json();
 
 
@@ -89,7 +89,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
 
         }
         console.log("user name", t[0])
-        var ret = await fetch("http://127.0.0.1:8000/" + endpoint, {
+        var ret = await fetch("/api/" + endpoint, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -109,7 +109,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
     const [slPub, setPubSl] = useState([]);
     const [slShared, setSharedSL] = useState([]);
     async function getSl() {
-        var response = await fetch("http://localhost:8000/getSharedStockLists/" + user);
+        var response = await fetch("/api/getSharedStockLists/" + user);
         var data = await response.json();
         data.map(
             (d) => {
@@ -119,7 +119,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
         setSharedSL(slRow)
 
         slRow = []
-        response = await fetch("http://localhost:8000/getPublicStockLists/" + user);
+        response = await fetch("/api/getPublicStockLists/" + user);
         data = await response.json();
         data.map(
             (d) => {
@@ -129,7 +129,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
         setPubSl(slRow)
 
         slRow = []
-        response = await fetch("http://localhost:8000/getMyStockList/" + user);
+        response = await fetch("/api/getMyStockList/" + user);
         data = await response.json();
         data.map(
             (d) => {
@@ -159,7 +159,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
             username: recipient
 
         }
-        var ret = await fetch("http://127.0.0.1:8000/sendFriendRequest/" + user, {
+        var ret = await fetch("/api/sendFriendRequest/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -186,7 +186,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
             console.log("create private")
             endpoint = "/createStockListPriv/";
         }
-        var ret = await fetch("http://127.0.0.1:8000" + endpoint + user, {
+        var ret = await fetch( "/api" + endpoint + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -234,7 +234,7 @@ export default function FriendsAndStockLists({ setState, user, render, statVar }
 
             console.log(send)
             console.log("user name", t[0])
-            var ret = await fetch("http://127.0.0.1:8000/shareStockList/" + user, {
+            var ret = await fetch("/api/shareStockList/" + user, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

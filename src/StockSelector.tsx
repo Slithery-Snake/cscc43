@@ -24,7 +24,7 @@ export default function StockSelector({ setState, isfolio, id, owner, refreshSto
                     symbol: selected,
                     shares: shares
                 }
-                var ret = await fetch("http://127.0.0.1:8000/changeShareStockList/" + owner, {
+                var ret = await fetch("/api/changeShareStockList/" + owner, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -60,7 +60,7 @@ export default function StockSelector({ setState, isfolio, id, owner, refreshSto
 
                 }
                 console.log({ time, costPStock })
-                var ret = await fetch("http://127.0.0.1:8000/changeShareFolio/" + owner, {
+                var ret = await fetch("/api/changeShareFolio/" + owner, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -82,7 +82,7 @@ export default function StockSelector({ setState, isfolio, id, owner, refreshSto
     async function getStock() {
         setSelected("")
         stockRow = []
-        const response = await fetch("http://localhost:8000/individualStock");
+        const response = await fetch("/api/individualStock");
         const data = await response.json();
         data.map(
             (pair) => {

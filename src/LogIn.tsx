@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import * as mock from"./mockdata/MockFolioStockList.tsx"
 import GenericTable from './Utils.tsx'
 export default function LogIn({  setState,setUser})
 {   
@@ -24,7 +23,7 @@ export default function LogIn({  setState,setUser})
             password : pass
 
          }
-        var ret = await fetch("http://127.0.0.1:8000" + endpoint, {
+        var ret = await fetch( "/api" + endpoint, {
             method: "POST",
     headers: {
         "Content-Type": "application/json"

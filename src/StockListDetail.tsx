@@ -16,7 +16,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
             id: id,
             username: user
         }
-        var ret = await fetch("http://127.0.0.1:8000/deleteStockList/" + user, {
+        var ret = await fetch("/api/deleteStockList/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -37,7 +37,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
     const [stocks, setStocks] = useState([]);
     async function getStocks() {
         stockRow = []
-        const response = await fetch("http://localhost:8000/getStoredInStocklist/" + owner + "/" + String(Number(id)));
+        const response = await fetch("/api/getStoredInStocklist/" + owner + "/" + String(Number(id)));
         const data = await response.json();
         data.map(
             (pair) => {
@@ -53,7 +53,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
     const [reviews, setReviews] = useState([]);
     async function getReviews() {
         stockRow = []
-        const response = await fetch("http://localhost:8000/getReviewOn/" + owner + "/" + String(Number(id)));
+        const response = await fetch("/api/getReviewOn/" + owner + "/" + String(Number(id)));
         const data = await response.json();
         data.map(
             (pair) => {
@@ -66,7 +66,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
 
     function handleStockClick(e) {
 
-        statVar(true, id, user, e[0])
+        statVar(false, id, owner, e[0])
 
     }
     async function deleteReview(t) {
@@ -80,7 +80,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
                     author:author,
                     text:""
                 }
-                var ret = await fetch("http://127.0.0.1:8000/deleteAReview/" + user, {
+                var ret = await fetch("/api/deleteAReview/" + user, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -108,7 +108,7 @@ export default function StockListdDetail({ setState, id, owner, user, getSl, sta
 
         }
         console.log(text)
-        var ret = await fetch("http://127.0.0.1:8000/leaveAReview/" + user, {
+        var ret = await fetch("/api/leaveAReview/" + user, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

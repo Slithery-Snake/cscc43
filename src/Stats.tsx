@@ -25,7 +25,7 @@ export default function Stats({ isPort, id, symbol, owner }) {
                 endDate: endDate
             }
             console.log(send)
-            const response = await fetch("http://localhost:8000/matrix/" + owner, {
+            const response = await fetch("/api/matrix/" + owner, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -35,13 +35,42 @@ export default function Stats({ isPort, id, symbol, owner }) {
 
 
             );
-            const data = await response.json();
-            data.map(
+            const { job_id } = await response.json();
+    
+            let result;
+            while (true) {
+    await new Promise(resolve => setTimeout(resolve, 3000));
+                console.log("still waiting for mat");
+                const statusResponse = await fetch(
+                    "/api/chocolate/" + job_id
+                );
+
+                if (!statusResponse.ok) {
+                    throw new Error("RUH ROH");
+                }
+
+                const data = await statusResponse.json();
+
+                if (data.status === "completed") {
+                    result = data.result;
+                    result.map(
                 (pair) => {
                     covRow.push([pair.symbol1, pair.symbol2, pair.cov])
+                })
+                setCovariance(covRow) 
+                    break;
                 }
-            )
-            setCovariance(covRow)
+
+                if (data.status === "failed") {
+                    throw new Error(data.error);
+                }
+
+                if (data.status === "not_found") {
+                    throw new Error("Calculation job not found");
+                }
+            }
+            
+
         }
     }
 
