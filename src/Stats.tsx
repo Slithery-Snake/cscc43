@@ -35,8 +35,14 @@ export default function Stats({ isPort, id, symbol, owner }) {
 
 
             );
-            const { job_id } = await response.json();
-    
+            //const { job_id } = await response.json();
+            var result = await response.json();
+            result.map(
+                (pair) => {
+                    covRow.push([pair.symbol1, pair.symbol2, pair.cov])
+                })
+                setCovariance(covRow) 
+            /*
             let result;
             while (true) {
     await new Promise(resolve => setTimeout(resolve, 3000));
@@ -68,7 +74,7 @@ export default function Stats({ isPort, id, symbol, owner }) {
                 if (data.status === "not_found") {
                     throw new Error("Calculation job not found");
                 }
-            }
+            }*/
             
 
         }
